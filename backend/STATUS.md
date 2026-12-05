@@ -60,7 +60,7 @@ Updated 2026-12-05 14:35 WIB. Owner: backend.
 
 | Issue | Owner | Effect |
 |---|---|---|
-| S2 mission generate and revise fail: the AI service returns 503 "model provider unavailable: deadline exceeded", then 502; the job ends `ai_output_invalid` | AI | No new mission versions from generate, revise or follow-up. The seeded "Gaya dan Gerak" mission works. |
+| S2 mission generate fails: the timeouts are fixed (no more 503s), but the AI critic rejects every mission after repair (`stage=critic_after_repair`, `prompt=s2.critic@v5`, `components=bank`, `blocking_issues=4`), so the AI service returns 502 `ai_output_invalid`. Request ids: `mission-4e9a86fa-f51d-43b8-aea2-a351c698c074-1-generate`, `mission-54663047-4242-4498-83b5-8aaf92d13529-1-generate` | AI | No new mission versions from generate, revise or follow-up. The seeded "Gaya dan Gerak" mission works. |
 | No custom SMTP on Supabase Auth; the built-in mailer sends 2 emails per hour | Backend owner | Activation and reset emails are rate-limited until SMTP is set |
 
 ## Demo accounts
