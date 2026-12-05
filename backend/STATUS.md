@@ -6,7 +6,7 @@ Updated 2026-12-05 14:35 WIB. Owner: backend.
 
 | Item | Value |
 |---|---|
-| API (Railway, Singapore) | `https://nalarbackend-production-563aa7f5.up.railway.app` |
+| API (Railway, Singapore) | `https://nalarbackend-production-aa33a5aa.up.railway.app` (used by `vercel.json`); `https://nalarbackend-production-563aa7f5.up.railway.app` is the same service |
 | API base path | `/api/v1` |
 | Health | `GET /health` (liveness), `GET /health/ready` (database and AI) |
 | Worker | `Nalar_Worker` on Railway, consuming the minute scheduler tick |
@@ -42,6 +42,7 @@ Updated 2026-12-05 14:35 WIB. Owner: backend.
 | Area | State |
 |---|---|
 | Auth: login, session, refresh, logout, change password, `/me`, `/config` | ok |
+| Through Vercel (`https://nalar-gamma.vercel.app/api/v1`): login sets `__Host-nalar_session`, the session survives a reload, `/me` and logout work, deep links serve the app | ok |
 | Platform admin: schools, curriculum versions, national references, AI usage, audit log | ok |
 | School admin: people, classes, subjects, teacher assignments, roster CSV import, audit log, academic years | ok |
 | Teacher knowledge base: upload, S1 build, review queue, approve/edit/add, archive, restore, delete | ok |
@@ -61,7 +62,6 @@ Updated 2026-12-05 14:35 WIB. Owner: backend.
 |---|---|---|
 | S2 mission generate and revise fail: the AI service returns 503 "model provider unavailable: deadline exceeded", then 502; the job ends `ai_output_invalid` | AI | No new mission versions from generate, revise or follow-up. The seeded "Gaya dan Gerak" mission works. |
 | No custom SMTP on Supabase Auth; the built-in mailer sends 2 emails per hour | Backend owner | Activation and reset emails are rate-limited until SMTP is set |
-| `vercel.json` rewrite from `/api/v1/:path*` to the API is missing, so `https://nalar-gamma.vercel.app/api/v1/config` returns 404 | Frontend | Login on the Vercel URL cannot work until the rewrite is live |
 
 ## Demo accounts
 

@@ -9,7 +9,7 @@ The browser always calls the API on its own origin, `/api/v1/...`. Vercel rewrit
 ```json
 {
   "rewrites": [
-    { "source": "/api/v1/:path*", "destination": "https://nalarbackend-production-563aa7f5.up.railway.app/api/v1/:path*" }
+    { "source": "/api/v1/:path*", "destination": "https://nalarbackend-production-aa33a5aa.up.railway.app/api/v1/:path*" }
   ]
 }
 ```
