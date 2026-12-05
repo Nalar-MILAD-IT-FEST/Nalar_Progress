@@ -47,7 +47,9 @@ Updated 2026-12-05 14:35 WIB. Owner: backend.
 | School admin: people, classes, subjects, teacher assignments, roster CSV import, audit log, academic years | ok |
 | Teacher knowledge base: upload, S1 build, review queue, approve/edit/add, archive, restore, delete | ok |
 | Teacher missions: create, archive, restore | ok |
-| Teacher missions: generate (S2), revise, follow-up | **blocked**, see open issues |
+| Teacher missions: generate (S2), versions, review, publish | ok (critic v6; generate took 86 s) |
+| Teacher missions: revise (S2) | ok for its design: it rewords selected existing bank questions only (see the frontend note) |
+| Teacher missions: follow-up generate from a publication | retest running |
 | Publications: publish, edit, cancel, attempt grants | ok |
 | Live run: lobby, start, remove participant, close, monitor, attention queue | ok |
 | Results: class map with strategy cards, citations and insight, teaching plan, Jejak Perbaikan, MGMP CSV, publication CSV | ok |
@@ -60,8 +62,15 @@ Updated 2026-12-05 14:35 WIB. Owner: backend.
 
 | Issue | Owner | Effect |
 |---|---|---|
-| S2 mission generate is cut from the demo. The plumbing is fixed (timeouts, quote matching, target selection, repair loop, budget), but after five AI fixes, including repair on the quality model, the critic still rejects with 4 answer_leak issues (leading questions) (`mission-1a8728ba-cd3a-4897-8bfc-836d62d09196-1-generate`). Fixing it means rewriting prompts after the hackathon. | AI | The demo uses the seeded "Gaya dan Gerak" mission, which works end to end. Generate, revise and follow-up are not shown. |
 | No custom SMTP on Supabase Auth; the built-in mailer sends 2 emails per hour | Backend owner | Activation and reset emails are rate-limited until SMTP is set |
+
+## Frontend note: mission revise
+
+- Revise rewords the bank questions the teacher selects. It cannot add questions.
+- Always send `question_ids` with at least one id. An empty list means every question, which fails.
+- Don't ask revise to name the concept or the answer (for example "gaya gesek"). The question guard bans answer-bearing terms, and the revision critic rejects such drafts. The job ends `failed` with `ai_output_invalid`.
+- Offer teachers "perjelas / sederhanakan kalimat" on selected questions. Don't offer "tambah pertanyaan".
+- A published version is `locked`. Revise creates a new version from it.
 
 ## Demo accounts
 
