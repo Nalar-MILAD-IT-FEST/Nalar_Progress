@@ -47,9 +47,9 @@ Updated 2026-12-05 14:35 WIB. Owner: backend.
 | School admin: people, classes, subjects, teacher assignments, roster CSV import, audit log, academic years | ok |
 | Teacher knowledge base: upload, S1 build, review queue, approve/edit/add, archive, restore, delete | ok |
 | Teacher missions: create, archive, restore | ok |
-| Teacher missions: generate (S2), versions, review, publish | ok (critic v6; generate took 86 s) |
-| Teacher missions: revise (S2) | ok for its design: it rewords selected existing bank questions only (see the frontend note) |
-| Teacher missions: follow-up generate from a publication | retest running |
+| Teacher missions: generate (S2), versions, review, publish | ok, but intermittent: 1 of 3 generations since critic v6 passed (86 s). The others are rejected for genuine answer leaks (questions state the outcome as a premise). |
+| Teacher missions: revise (S2) | ok: version 2 created in 25 s from a rewording request on one selected question |
+| Teacher missions: follow-up generate from a publication | intermittent, the same generator answer-leak issue (job `c34b43ee`) |
 | Publications: publish, edit, cancel, attempt grants | ok |
 | Live run: lobby, start, remove participant, close, monitor, attention queue | ok |
 | Results: class map with strategy cards, citations and insight, teaching plan, Jejak Perbaikan, MGMP CSV, publication CSV | ok |
@@ -62,6 +62,7 @@ Updated 2026-12-05 14:35 WIB. Owner: backend.
 
 | Issue | Owner | Effect |
 |---|---|---|
+| S2 generate passes about 1 in 3 runs. The generator writes questions that state the experiment's outcome as a premise ("kelereng berhenti", "tangan terasa hangat"), critic v6 correctly blocks them, and repair doesn't remove them all in 3 rounds. Fix: a hard rule in `generate_bank` and the repair prompt, "never state the outcome in a question; ask the student to predict it". | AI | Generate and follow-up sometimes end `ai_output_invalid`. Retry, or pre-generate a mission before the demo. |
 | No custom SMTP on Supabase Auth; the built-in mailer sends 2 emails per hour | Backend owner | Activation and reset emails are rate-limited until SMTP is set |
 
 ## Frontend note: mission revise
