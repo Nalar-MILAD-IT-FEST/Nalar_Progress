@@ -53,6 +53,13 @@ Every error has the same body:
 
 Knowledge-base builds (S1), mission generation and revision (S2), teaching plans and national reference drafts return `202` with a job id. Poll `GET /api/v1/jobs/{job_id}` every 2 to 3 seconds until the status is `succeeded` or `failed`. Mission revisions poll their own route, `GET /api/v1/missions/{mission_id}/revisions/{job_id}`.
 
+| Started by | Poll | Never poll |
+|---|---|---|
+| `POST /missions/{id}/generate` (kind `mission_generate`, also follow-up) | `GET /api/v1/jobs/{job_id}` | `/missions/{id}/revisions/{job_id}`, which returns 404 for generate jobs by design |
+| `POST /missions/{id}/revise` (kind `mission_revise`) | `GET /api/v1/missions/{mission_id}/revisions/{job_id}`, or `GET /api/v1/jobs/{job_id}` | |
+
+Job records are never deleted. A failed job stays `failed` with `error_code` (for example `ai_output_invalid`, `model_call_rejected`), so show a reason per code instead of a generic failure.
+
 ## Student safety
 
 Student endpoints never return scores, flags, rubric or answer states. Don't build student UI that expects them.
