@@ -60,7 +60,7 @@ Updated 2026-12-05 14:35 WIB. Owner: backend.
 
 | Issue | Owner | Effect |
 |---|---|---|
-| S2 mission generate still fails after two AI fixes (latest retest 2026-12-05). Generate: the critic output fails its own validation, `s2.critic@v5 checks=quote must occur verbatim in bank` (x2), then `ai_output_invalid` (`mission-0e6a9b45-7051-4b28-b1f6-ff573e74aeb4-1-generate`). Follow-up generate: `model_call_rejected` after 3 invocations (`mission-068ca8f6-7733-45f9-91a8-bff9cc183675-1-generate`). | AI | No new mission versions from generate, revise or follow-up. The seeded "Gaya dan Gerak" mission works end to end. |
+| S2 mission generate still fails (third AI fix, budget raised, AI calls work). Generate: `s2.select_targets@v3` output invalid, `targets must be unique supplied c aliases` (`mission-d76e681c-3ad7-40f9-b77d-3223c9412cf1-1-generate`). Follow-up: `s2.critic@v5` rejects after repair with 3 blocking issues: answer_leak on c1 and c2, and scientific_error on c2 (`mission-ee25cdce-3add-40ec-bf40-aa71b42d10c1-1-generate`). | AI | No new mission versions from generate, revise or follow-up. The seeded "Gaya dan Gerak" mission works end to end. |
 | No custom SMTP on Supabase Auth; the built-in mailer sends 2 emails per hour | Backend owner | Activation and reset emails are rate-limited until SMTP is set |
 
 ## Demo accounts
